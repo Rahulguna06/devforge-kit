@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>devforge-kit — Developer Toolbox</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Tool navigation">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <div>
+          <h1>devforge-kit</h1>
+          <p class="subtitle">Zero-dep dev toolbox</p>
+        </div>
+        <button id="close-sidebar" class="icon-btn mobile-only" type="button" aria-label="Close menu">✕</button>
+      </div>
+      <div class="search-box">
+        <input id="tool-search" type="search" placeholder="Search tools... ( / )" autocomplete="off" aria-label="Search tools">
+      </div>
+      <div id="category-pills" class="category-pills" role="tablist" aria-label="Tool categories"></div>
+      <nav id="tool-nav" class="tool-nav"></nav>
+    </aside>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="Open menu">☰</button>
+        <div class="topbar-title">
+          <h2 id="active-tool-title">JSON Formatter</h2>
+          <p id="active-tool-desc">Validate, pretty-print, minify, and sort JSON keys.</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="favorite-toggle" class="btn-ghost" type="button" title="Pin tool">☆ Pin</button>
+          <button id="shortcut-btn" class="btn-ghost" type="button" title="Keyboard shortcuts">?</button>
+          <button id="theme-toggle" class="btn-ghost" type="button" title="Toggle theme">◐</button>
+        </div>
+      </header>
+      <section id="workspace" class="workspace" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="shortcut-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="shortcut-title" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="shortcut-title">Keyboard Shortcuts</h3>
+        <button id="close-modal" class="icon-btn" type="button" aria-label="Close shortcuts">✕</button>
+      </div>
+      <ul class="shortcut-list">
+        <li><kbd>/</kbd> Focus tool search</li>
+        <li><kbd>Esc</kbd> Clear search or close dialog</li>
+        <li><kbd>t</kbd> Toggle dark / light theme</li>
+        <li><kbd>?</kbd> Open keyboard shortcuts</li>
+      </ul>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
