@@ -1,0 +1,46 @@
+{
+  "name": "devforge-kit",
+  "version": "1.0.0",
+  "description": "Zero-dependency developer toolbox library, CLI, and interactive web app",
+  "type": "module",
+  "license": "MIT",
+  "author": "Rahul G <170915660+Rahulguna06@users.noreply.github.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rahulguna06/devforge-kit.git"
+  },
+  "homepage": "https://github.com/Rahulguna06/devforge-kit#readme",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./registry": "./src/registry.js",
+    "./tools/*": "./src/tools/*.js"
+  },
+  "bin": {
+    "devforge": "./bin/devforge.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node ./bin/devforge.js serve",
+    "cli": "node ./bin/devforge.js",
+    "test": "node --test tests/*.test.js",
+    "test:watch": "node --test --watch tests/*.test.js"
+  },
+  "keywords": [
+    "developer-tools",
+    "cli",
+    "toolbox",
+    "json",
+    "csv",
+    "base64",
+    "jwt",
+    "color",
+    "wcag",
+    "cron",
+    "semver",
+    "regex",
+    "zero-dependency"
+  ]
+}
