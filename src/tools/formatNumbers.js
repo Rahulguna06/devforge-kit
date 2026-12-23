@@ -17,11 +17,14 @@ export function formatBytes(bytes, options = {}) {
   if (value === 0) return '0 B';
   const exp = Math.min(units.length - 1, Math.floor(Math.log(value) / Math.log(base)));
   const scaled = value / base ** exp;
-  return `${exp === 0 ? Math.round(scaled) : Number(scaled.toFixed(decimals))} ${units[exp]}`;
+  const factor = 10 ** decimals;
+  const rounded = exp === 0 ? Math.round(scaled) : Math.round((scaled + Number.EPSILON) * factor) / factor;
+  return `${rounded} ${units[exp]}`;
 }
 
 /**
  * Formats numbers using compact SI suffixes (K, M, B, T).
+ * Uses epsilon-adjusted rounding to avoid binary float artifacts such as 1.45 -> 1.4.
  * @param {number} num
  * @param {{ decimals?: number }} [options]
  * @returns {string}
@@ -30,6 +33,7 @@ export function formatCompactNumber(num, options = {}) {
   const value = assertNumber(num, 'num');
   const decimals = options.decimals ?? 1;
   const abs = Math.abs(value);
+  const factor = 10 ** decimals;
   const tiers = [
     [1e12, 'T'],
     [1e9, 'B'],
@@ -38,7 +42,10 @@ export function formatCompactNumber(num, options = {}) {
   ];
   for (const [threshold, suffix] of tiers) {
     if (abs >= threshold) {
-      return `${Number((value / threshold).toFixed(decimals))}${suffix}`;
+      const scaled = value / threshold;
+      const sign = scaled < 0 ? -1 : 1;
+      const rounded = sign * (Math.round((Math.abs(scaled) + Number.EPSILON) * factor) / factor);
+      return `${rounded}${suffix}`;
     }
   }
   return String(value);
