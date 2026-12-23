@@ -1,23 +1,54 @@
 # devforge-kit
 
-Zero-dependency developer toolbox providing pure ES module utilities, a command-line interface, and an interactive local web app.
+Zero-dependency developer toolbox combining a **pure ES module library**, a **command-line interface**, and a **local interactive web app** — powered only by Node.js 20+ and native browser APIs.
 
-## Goals
+## Quickstart
 
-- **Zero dependencies**: Runs directly on Node.js 20+ and modern browsers.
-- **Three interfaces**: Import as a library, invoke from the terminal, or use in the browser UI.
-- **Pure and testable**: Deterministic utilities backed by `node:test`.
+```bash
+# Run the full test suite
+npm test
 
-## Planned Tool Categories
+# Launch the interactive web app on http://127.0.0.1:4173
+npm start
 
-1. Core validation and helpers
-2. Text, case conversion, slugs, diff, and Markdown TOC
-3. JSON formatting, flattening, diff, CSV, and query strings
-4. Encoding, JWT inspection, SHA-256/FNV-1a hashing, UUID, and passwords
-5. Color conversion, WCAG contrast, palettes, and CSS utilities
-6. Timestamps, durations, cron parsing, and number formatting
-7. Regex testing, SemVer, HTTP status catalog, Unix chmod, and Markdown preview
+# Use the CLI directly
+node ./bin/devforge.js help
+node ./bin/devforge.js case "hello_world-now"
+node ./bin/devforge.js contrast "#0f172a" "#f8fafc"
+node ./bin/devforge.js cron "*/15 9-17 * * MON-FRI" --next=3
+```
+
+## Tool Matrix (21 Interactive Tools)
+
+| Category | Tools |
+|----------|-------|
+| **Data** | JSON Formatter / Canonicalizer, JSON Diff, CSV ↔ JSON, URL & Query Parser |
+| **Text** | Case Converter, Slug Generator, Text Stats & Line Tools, Unified Line Diff |
+| **Encoding & Security** | Base64 / Base64URL / URL / HTML Codec, JWT Decoder, SHA-256 & FNV-1a Hash, UUID v4 & Password/Passphrase Generator |
+| **Color & CSS** | Color Converter & Palettes, WCAG 2.1 Contrast Checker, CSS `rem` / `clamp()` / `box-shadow` |
+| **Time & Numbers** | Unix / ISO Timestamp Converter, Duration Parser, 5-Field Cron Explainer & Next Runs, BigInt Radix & Byte/SI Formatters |
+| **Dev Reference** | Regex Tester & Presets, SemVer Checker & Range Matcher, HTTP Status Lookup, Unix Chmod Calculator, Safe Markdown Preview & TOC |
+
+## Library Example
+
+```js
+import { formatJson, sha256Hex, checkContrast, describeCron } from './src/index.js';
+
+console.log(formatJson('{"b":1,"a":2}', { sortKeys: true }));
+console.log(sha256Hex('abc'));
+console.log(checkContrast('#000000', '#ffffff')); // { ratio: 21, grade: 'AAA', ... }
+console.log(describeCron('30 8 * * MON-FRI'));
+```
+
+## Documentation
+
+- [CLI Usage Guide](./docs/cli.md)
+- [Library API Reference](./docs/api.md)
+- [Architecture Overview](./docs/architecture.md)
+- [Module Structure](./docs/structure.md)
+- [Changelog](./CHANGELOG.md)
+- [Contributing](./CONTRIBUTING.md)
 
 ## License
 
-MIT
+MIT © 2026 Rahul G
