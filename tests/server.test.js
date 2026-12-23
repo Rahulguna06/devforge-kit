@@ -5,12 +5,26 @@ import { resolveStaticPath, startServer } from '../src/server.js';
 import { getServerStatus } from '../src/serverHealth.js';
 
 function get(url) {
+  const parsed = new URL(url);
   return new Promise((resolve, reject) => {
-    http.get(url, (res) => {
+    http.get({ hostname: parsed.hostname, port: parsed.port, path: parsed.pathname }, (res) => {
       let body = '';
       res.on('data', (chunk) => { body += chunk; });
       res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body }));
     }).on('error', reject);
+  });
+}
+
+function getRawPath(baseUrl, rawPath) {
+  const parsed = new URL(baseUrl);
+  return new Promise((resolve, reject) => {
+    const req = http.request({ hostname: parsed.hostname, port: parsed.port, path: rawPath, method: 'GET' }, (res) => {
+      let body = '';
+      res.on('data', (chunk) => { body += chunk; });
+      res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body }));
+    });
+    req.on('error', reject);
+    req.end();
   });
 }
 
@@ -34,7 +48,7 @@ test('server serves index.html, shared ES modules, and rejects traversal', async
     assert.equal(mod.status, 200);
     assert.match(mod.headers['content-type'], /javascript/);
 
-    const blocked = await get(`${app.url}/%2e%2e/package.json`);
+    const blocked = await getRawPath(app.url, '/%2e%2e/package.json');
     assert.equal(blocked.status, 403);
 
     const status = getServerStatus();
