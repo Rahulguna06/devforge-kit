@@ -3,22 +3,27 @@ import { parseCsv, stringifyCsv } from './csv.js';
 
 /**
  * Converts CSV text with a header row into an array of objects.
+ * Skips trailing blank lines cleanly while preserving quoted multi-line fields.
  * @param {string} csvText
- * @param {{ delimiter?: string, trimHeaders?: boolean }} [options]
+ * @param {{ delimiter?: string, trimHeaders?: boolean, skipEmptyRows?: boolean }} [options]
  * @returns {Array<Record<string, string>>}
  */
 export function csvToJson(csvText, options = {}) {
+  const skipEmptyRows = options.skipEmptyRows ?? true;
   const rows = parseCsv(csvText, options);
   if (rows.length === 0) return [];
   const trimHeaders = options.trimHeaders ?? true;
   const headers = rows[0].map((h) => (trimHeaders ? h.trim() : h));
-  return rows.slice(1).map((row) => {
-    const obj = {};
-    headers.forEach((header, idx) => {
-      obj[header] = row[idx] ?? '';
+  return rows
+    .slice(1)
+    .filter((row) => !(skipEmptyRows && row.length === 1 && row[0].trim() === ''))
+    .map((row) => {
+      const obj = {};
+      headers.forEach((header, idx) => {
+        obj[header] = row[idx] ?? '';
+      });
+      return obj;
     });
-    return obj;
-  });
 }
 
 /**
