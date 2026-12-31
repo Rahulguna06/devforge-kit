@@ -10,6 +10,18 @@ test('public barrel exports core tools and catalog metadata', () => {
   assert.equal(typeof kit.checkContrast, 'function');
   assert.equal(typeof kit.describeCron, 'function');
   assert.equal(typeof kit.parseSemver, 'function');
+  assert.equal(typeof kit.encodeBase32, 'function');
+  assert.equal(typeof kit.parseCidr, 'function');
+  assert.equal(typeof kit.textToMorse, 'function');
+  assert.equal(typeof kit.intToRoman, 'function');
+  assert.equal(typeof kit.convertLength, 'function');
+  assert.equal(typeof kit.parseEnv, 'function');
+  assert.equal(typeof kit.parseIni, 'function');
+  assert.equal(typeof kit.wordWrap, 'function');
+  assert.equal(typeof kit.listCronPresets, 'function');
+  assert.equal(typeof kit.simulateColorBlindness, 'function');
+  assert.equal(typeof kit.summarizeNumbers, 'function');
+  assert.equal(typeof kit.normalizePosixPath, 'function');
   assert.ok(kit.TOOL_CATALOG.length >= 20);
   assert.ok(kit.TOOL_CATEGORIES.length === 6);
   assert.equal(kit.getToolById('jwt')?.name, 'JWT Decoder');

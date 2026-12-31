@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.1.0] — 2026-12-31
+
+### Added
+- Re-exported 12 new zero-dependency utility modules from `src/index.js` (`#1`–`#12`):
+  - `base32.js` — RFC-4648 Base32 encoder/decoder
+  - `cidr.js` — IPv4 integer conversion and CIDR subnet calculator
+  - `morse.js` — International Morse code encoder/decoder
+  - `roman.js` — Canonical Roman numeral converter (1–3999)
+  - `units.js` — Length, mass, and temperature unit converter
+  - `envCodec.js` — `.env` parser and serializer
+  - `ini.js` — INI config parser and serializer
+  - `wordWrap.js` — Word wrap and common-indent dedent helpers
+  - `cronPresets.js` — Curated 5-field cron schedule presets
+  - `colorBlindness.js` — Color-vision deficiency simulation matrices
+  - `stats.js` — Descriptive statistics (`min`, `max`, `mean`, `median`, `stdDev`)
+  - `posixPath.js` — POSIX path normalize, join, and extension helpers
+- Expanded `node:test` coverage to **52 passing tests**.
+
 ## [1.0.0] — 2026-12-23
 
 ### Added

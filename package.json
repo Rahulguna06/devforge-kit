@@ -1,6 +1,6 @@
 {
   "name": "devforge-kit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Zero-dependency developer toolbox library, CLI, and interactive web app",
   "type": "module",
   "license": "MIT",
