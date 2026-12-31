@@ -28,6 +28,7 @@ node ./bin/devforge.js cron "*/15 9-17 * * MON-FRI" --next=3
 | **Color & CSS** | Color Converter & Palettes, WCAG 2.1 Contrast Checker, CSS `rem` / `clamp()` / `box-shadow` |
 | **Time & Numbers** | Unix / ISO Timestamp Converter, Duration Parser, 5-Field Cron Explainer & Next Runs, BigInt Radix & Byte/SI Formatters |
 | **Dev Reference** | Regex Tester & Presets, SemVer Checker & Range Matcher, HTTP Status Lookup, Unix Chmod Calculator, Safe Markdown Preview & TOC |
+| **Library Utilities (v1.1.0)** | RFC-4648 Base32, IPv4/CIDR Subnet Calculator, Morse Code, Roman Numerals, Length/Mass/Temp Units, `.env` & INI Codecs, Word Wrap & Dedent, Cron Presets, Color-Blindness Simulator, Descriptive Stats, POSIX Path Helpers |
 
 ## Library Example
 
